@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ELE/ELA Toggle</title>
+		<link rel="preconnect" href="https://rsms.me/inter/inter.css" />
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: "Inter", sans-serif;
+				background: white;
+				height: 100vh;
+				overflow: hidden;
+			}
+
+			#toggleDiv {
+				width: 100vw;
+				height: 100vh;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				cursor: pointer;
+				user-select: none;
+				transition: all 0.3s ease;
+				font-size: clamp(4rem, 15vw, 12rem);
+				font-weight: 700;
+				color: #fff;
+				text-align: center;
+				touch-action: manipulation;
+			}
+
+			#toggleDiv.azul {
+				background: #3b82f6;
+			}
+
+			#toggleDiv.rosa {
+				background: #ec4899;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="toggleDiv" class="azul">ELE</div>
+
+		<script>
+			const div = document.getElementById("toggleDiv");
+
+			div.addEventListener("click", function () {
+				if (div.classList.contains("azul")) {
+					div.textContent = "ELA";
+					div.classList.remove("azul");
+					div.classList.add("rosa");
+				} else {
+					div.textContent = "ELE";
+					div.classList.remove("rosa");
+					div.classList.add("azul");
+				}
+			});
+
+			// Suporte a touch para mobile
+			div.addEventListener("touchstart", function (e) {
+				e.preventDefault();
+				// Trigger do click para mesma lógica
+				div.click();
+			});
+		</script>
+	</body>
+</html>
